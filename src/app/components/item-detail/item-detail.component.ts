@@ -80,53 +80,7 @@ import { ScoreBadgeComponent } from '../ui/score-badge/score-badge.component';
       </div>
     }
   `,
-  styles: [`
-    .back-link {
-      display: inline-block;
-      margin-bottom: var(--space-lg);
-      color: var(--color-text-muted);
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--color-primary); }
-    
-    .detail-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      border-bottom: 1px solid var(--color-border);
-      padding-bottom: var(--space-lg);
-      margin-bottom: var(--space-lg);
-    }
-    .detail-header h1 { margin: 0 0 var(--space-sm) 0; }
-    
-    .meta { display: flex; gap: var(--space-md); color: var(--color-text-muted); font-size: 0.875rem; }
-    .category { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px; }
-    
-    .content {
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: var(--space-xl);
-    }
-    
-    .tags { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); }
-    .tag { color: var(--color-primary); background: rgba(139, 92, 246, 0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.875rem; }
-    
-    .status-box {
-      background: rgba(255,255,255,0.03);
-      padding: var(--space-lg);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-border);
-    }
-    .status-box.approved { border-color: var(--color-band-good); background: rgba(16, 185, 129, 0.05); }
-    .check { color: var(--color-band-good); font-weight: bold; }
-    
-    .approve-btn { width: 100%; margin-top: var(--space-md); }
-    .hint { font-size: 0.875rem; color: var(--color-band-poor); margin-top: var(--space-sm); }
-    
-    @media (max-width: 768px) {
-      .content { grid-template-columns: 1fr; }
-    }
-  `]
+  styleUrl: './item-detail.component.scss'
 })
 export class ItemDetailComponent {
   private route = inject(ActivatedRoute);

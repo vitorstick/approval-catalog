@@ -110,61 +110,7 @@ import { Category, ItemCreate } from '../../models/item.model';
       </div>
     </div>
   `,
-  styles: [`
-    .back-link {
-      display: inline-block;
-      margin-bottom: var(--space-lg);
-      color: var(--color-text-muted);
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--color-primary); }
-
-    .form-card {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    h1 { margin-top: 0; margin-bottom: var(--space-xl); }
-
-    .form-group {
-      margin-bottom: var(--space-lg);
-    }
-
-    label {
-      display: block;
-      margin-bottom: var(--space-sm);
-      font-weight: 500;
-    }
-
-    .input {
-      width: 100%;
-    }
-
-    textarea.input {
-      resize: vertical;
-    }
-
-    .hint {
-      color: var(--color-text-muted);
-      font-size: 0.875rem;
-      margin-top: var(--space-xs);
-    }
-
-    .actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: var(--space-md);
-      margin-top: var(--space-xl);
-    }
-
-    .btn.secondary {
-      background: transparent;
-      border: 1px solid var(--color-border);
-    }
-    .btn.secondary:hover {
-      background: var(--color-surface-hover);
-    }
-  `]
+  styleUrl: './create-item.component.scss'
 })
 export class CreateItemComponent {
   private dataService = inject(DataService);
