@@ -53,6 +53,33 @@ graph TD
 5. UI updates reactively based on signal changes
 6. Data persists to localStorage automatically
 
+## Quality Score Calculation
+
+Each catalog item is automatically assigned a quality score (0-100) based on the completeness and richness of its data. This score determines whether an item can be approved (threshold: ≥75).
+
+### Scoring Algorithm
+
+| Criterion | Points | Condition |
+|-----------|--------|-----------|
+| **Base Score** | 40 | Always awarded |
+| **Title Length** | +20 | Title has more than 12 characters |
+| **Description Length** | +15 | Description has more than 60 characters |
+| **Category** | +10 | Valid category is selected |
+| **Tags (1+)** | +10 | At least one tag is provided |
+| **Tags (2+)** | +5 | Two or more tags are provided |
+| **Maximum** | 100 | Score is capped at 100 |
+
+### Quality Bands
+
+Scores are grouped into quality bands for visual representation:
+
+- **Excellent** (90-100) - Complete, detailed items
+- **Good** (75-89) - Well-documented items, eligible for approval
+- **Fair** (60-74) - Basic items
+- **Poor** (0-59) - Incomplete items
+
+There is a 75-point approval threshold
+
 ## Development server
 
 To start a local development server, run:
