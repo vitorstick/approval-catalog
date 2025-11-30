@@ -2,6 +2,57 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
 
+## Project Structure
+
+The application follows a clean, modular architecture:
+
+```
+src/app/
+├── components/          # Feature components
+│   ├── create-item/    # Item creation form
+│   ├── item-detail/    # Detail view
+│   ├── item-list/      # List view with filtering
+│   └── ui/             # Reusable UI components
+│       └── score-badge/
+├── models/             # TypeScript interfaces and enums
+├── services/           # Business logic and state
+│   ├── data.service.ts
+│   └── score.service.ts
+├── app.routes.ts       # Route configuration
+└── app.ts              # Root component
+```
+
+### Architecture Highlights
+
+- **Signal-based reactivity** - Uses Angular 21's modern signal API
+- **Standalone components** - No NgModules required
+- **Reactive forms** - Type-safe form handling with validation
+- **Service-based state management** - Centralized data management
+- **Lazy-loaded routes** - Optimized bundle size
+
+## Data Flow
+
+The application uses a unidirectional data flow pattern:
+
+```mermaid
+graph TD
+    A[User Action] --> B[Component]
+    B --> C[DataService]
+    C --> D[ScoreService]
+    D --> C
+    C --> E[Signal Update]
+    E --> F[Computed Signals]
+    F --> G[UI Re-render]
+    C --> H[localStorage]
+```
+
+1. User interactions trigger component methods
+2. Components delegate to services for business logic
+3. Services update signals (reactive state)
+4. Computed signals automatically recalculate
+5. UI updates reactively based on signal changes
+6. Data persists to localStorage automatically
+
 ## Development server
 
 To start a local development server, run:
