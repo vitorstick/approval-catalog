@@ -12,6 +12,78 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Local API Server
+
+This project includes a minimal HTTP API server that exposes endpoints for reading and modifying catalog items.
+
+### Starting the API Server
+
+To start the API server on port 3000:
+
+```bash
+npm run api:start
+```
+
+For development with auto-reload:
+
+```bash
+npm run api:dev
+```
+
+To run both the Angular app and API server concurrently:
+
+```bash
+npm run dev
+```
+
+### API Endpoints
+
+All endpoints are prefixed with `/api`:
+
+- **GET /api/items** - List all items
+  - Query params: `category`, `approved`, `search`
+  - Example: `GET /api/items?category=Tech&approved=true`
+
+- **GET /api/items/:id** - Get a single item by ID
+  - Example: `GET /api/items/abc123`
+
+- **POST /api/items** - Create a new item
+  - Body: `{ "title": "...", "description": "...", "category": "Tech", "tags": ["tag1", "tag2"] }`
+
+- **PUT /api/items/:id** - Update an item
+  - Body: `{ "title": "...", "description": "...", "category": "...", "tags": [...] }`
+
+- **DELETE /api/items/:id** - Delete an item
+  - Example: `DELETE /api/items/abc123`
+
+- **POST /api/items/:id/approve** - Approve an item (requires quality score ≥ 75)
+  - Example: `POST /api/items/abc123/approve`
+
+### Example Usage
+
+Create a new item:
+
+```bash
+curl -X POST http://localhost:3000/api/items \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Mechanical Keyboard",
+    "description": "A high-quality mechanical keyboard with Cherry MX switches and RGB lighting.",
+    "category": "Tech",
+    "tags": ["keyboard", "gaming", "mechanical"]
+  }'
+```
+
+List all items:
+
+```bash
+curl http://localhost:3000/api/items
+```
+
+### Data Persistence
+
+Items are stored in memory and persisted to `data.json` in the project root. The file is automatically created and updated when items are added, modified, or deleted.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

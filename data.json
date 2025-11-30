@@ -1,0 +1,17 @@
+[
+  {
+    "id": "milxlybxu9s4dg3rj",
+    "title": "Test Keyboard",
+    "description": "A high-quality mechanical keyboard with Cherry MX switches and RGB lighting for gaming and productivity.",
+    "category": "Tech",
+    "tags": [
+      "keyboard",
+      "gaming",
+      "mechanical"
+    ],
+    "qualityScore": 100,
+    "qualityBand": "Excellent",
+    "isApproved": false,
+    "createdAt": 1764519933453
+  }
+]
