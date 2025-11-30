@@ -5,6 +5,13 @@ export enum Category {
   Other = 'Other'
 }
 
+export enum QualityBand {
+  Poor = 'Poor',
+  Fair = 'Fair',
+  Good = 'Good',
+  Excellent = 'Excellent'
+}
+
 export interface Item {
   id: string;
   title: string;
@@ -12,7 +19,7 @@ export interface Item {
   category: Category;
   tags: string[];
   qualityScore: number;
-  qualityBand: string;
+  qualityBand: QualityBand;
   isApproved: boolean;
   createdAt: number;
 }

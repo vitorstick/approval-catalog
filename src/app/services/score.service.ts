@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Category } from '../models/item.model';
+import { Category, QualityBand } from '../models/item.model';
 
 export interface ScoreResult {
     score: number;
-    band: string;
+    band: QualityBand;
 }
 
 @Injectable({
@@ -22,10 +22,10 @@ export class ScoreService {
         // Cap at 100
         score = Math.min(score, 100);
 
-        let band = 'Poor';
-        if (score >= 90) band = 'Excellent';
-        else if (score >= 75) band = 'Good';
-        else if (score >= 60) band = 'Fair';
+        let band: QualityBand = QualityBand.Poor;
+        if (score >= 90) band = QualityBand.Excellent;
+        else if (score >= 75) band = QualityBand.Good;
+        else if (score >= 60) band = QualityBand.Fair;
 
         return { score, band };
     }

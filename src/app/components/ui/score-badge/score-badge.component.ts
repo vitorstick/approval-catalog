@@ -1,5 +1,6 @@
 import { Component, input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { QualityBand } from '../../../models/item.model';
 
 @Component({
   selector: 'app-score-badge',
@@ -15,14 +16,14 @@ import { CommonModule } from '@angular/common';
 })
 export class ScoreBadgeComponent {
   score = input.required<number>();
-  band = input.required<string>();
+  band = input.required<QualityBand>();
 
   color = computed(() => {
     switch (this.band()) {
-      case 'Excellent': return 'var(--color-band-excellent)';
-      case 'Good': return 'var(--color-band-good)';
-      case 'Fair': return 'var(--color-band-fair)';
-      case 'Poor': return 'var(--color-band-poor)';
+      case QualityBand.Excellent: return 'var(--color-band-excellent)';
+      case QualityBand.Good: return 'var(--color-band-good)';
+      case QualityBand.Fair: return 'var(--color-band-fair)';
+      case QualityBand.Poor: return 'var(--color-band-poor)';
       default: return 'var(--color-text-muted)';
     }
   });
